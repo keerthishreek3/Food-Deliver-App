@@ -1,3 +1,4 @@
+
 name: Food Delivery CI Pipeline
 
 on:
@@ -20,6 +21,11 @@ jobs:
           test -f script.js
           echo "All application files verified"
 
+      - name: Install ZIP Utility
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip
+
       - name: Generate Build Artifact
         run: |
           mkdir -p build
@@ -27,13 +33,9 @@ jobs:
           cd build
           zip -r ../Food-Delivery-App.zip .
 
-          - name: Upload Build Artifact
-            uses: actions/upload-artifact@v4
-            with:
-                name: Food-Delivery-Build-v${{ github.run_number }}
-                path: Food-Delivery-App.zip
-                retention-days: 7
-
-
-       
-
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Food-Delivery-Build-v${{ github.run_number }}
+          path: Food-Delivery-App.zip
+          retention-days: 7
