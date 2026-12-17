@@ -27,9 +27,9 @@ jobs:
           cd build
           zip -r ../Food-Delivery-App.zip .
 
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Food-Delivery-Build
-          path: Food-Delivery-App.zip
-          retention-days: 7
+     - name: Upload Build Artifact
+  uses: actions/upload-artifact@v4
+  with:
+    name: Food-Delivery-Build-v${{ github.run_number }}
+    path: Food-Delivery-App.zip
+    retention-days: 7
