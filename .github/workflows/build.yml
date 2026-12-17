@@ -30,13 +30,10 @@ jobs:
           - name: Upload Build Artifact
             uses: actions/upload-artifact@v4
             with:
-             name: Food-Delivery-Build-v${{ github.run_number }}
-             path: Food-Delivery-App.zip
-              retention-days: 7
+                name: Food-Delivery-Build-v${{ github.run_number }}
+                path: Food-Delivery-App.zip
+                retention-days: 7
 
-              - name: Upload Build Artifact
-                uses: actions/upload-artifact@v4
-                with:
-                 name: Food-Deliver-Build-v2
-                  path: Food-Deliver-App.zip
+
+       
 
